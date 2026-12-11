@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>微觀江湖錄：〈兒時記趣〉武俠冒險挑戰</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper-bg: #F6EFE2;
+      --paper-card: #FCF9F2;
+      --ink-black: #231F1E;
+      --ink-muted: #574E46;
+      --cinnabar-red: #B8332A;
+      --bamboo-green: #2B5E44;
+      --bronze-gold: #B8863B;
+      --border-ink: #382E26;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--paper-bg);
+      /* 宣紙纖維與水墨暈染背景 */
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(43, 94, 68, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(184, 134, 59, 0.1) 0%, transparent 45%),
+        radial-gradient(#D8CCB8 1px, transparent 1px),
+        linear-gradient(to bottom, #F8F2E7, #EFE5D3);
+      background-size: 100% 100%, 100% 100%, 24px 24px, 100% 100%;
+      color: var(--ink-black);
+      overflow-x: hidden;
+    }
+
+    .font-wuxia {
+      font-family: 'Noto Serif TC', serif;
+    }
+
+    /* 古風竹簡宣紙卡片 */
+    .wuxia-card {
+      background: var(--paper-card);
+      border: 3px solid var(--border-ink);
+      border-radius: 18px;
+      box-shadow:
+        0 8px 0 var(--border-ink),
+        inset 0 0 24px rgba(184, 134, 59, 0.12);
+      position: relative;
+    }
+
+    /* 四角古銅回紋裝飾框線 */
+    .wuxia-inner-frame {
+      border: 1.5px solid rgba(184, 134, 59, 0.45);
+      border-radius: 12px;
+    }
+
+    /* 朱砂印章風格 */
+    .cinnabar-seal {
+      background-color: var(--cinnabar-red);
+      color: #FFFDF9;
+      border: 2px solid #7F1D1D;
+      border-radius: 6px;
+      box-shadow: 2px 2px 0 rgba(56, 46, 38, 0.35);
+      font-family: 'Noto Serif TC', serif;
+      letter-spacing: 0.08em;
+    }
+
+    /* 古風按鈕 */
+    .wuxia-btn {
+      border: 2.5px solid var(--border-ink);
+      border-radius: 14px;
+      box-shadow: 0 5px 0 var(--border-ink);
+      transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+
+    .wuxia-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 var(--border-ink);
+    }
+
+    .wuxia-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--border-ink);
+    }
+
+    .wuxia-btn:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+    }
+
+    /* 動畫特效 */
+    @keyframes floatMist {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes pulseSeal {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(184, 51, 42, 0.4); }
+      50% { transform: scale(1.05); box-shadow: 0 0 0 8px rgba(184, 51, 42, 0); }
+    }
+
+    @keyframes arenaShake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      15% { transform: translate(-9px, 4px) rotate(-1.5deg); }
+      30% { transform: translate(9px, -4px) rotate(1.5deg); }
+      45% { transform: translate(-6px, -3px) rotate(-1deg); }
+      60% { transform: translate(6px, 3px) rotate(1deg); }
+      75% { transform: translate(-3px, 2px) rotate(0deg); }
+    }
+
+    @keyframes swordSlash {
+      0% { opacity: 0; transform: scale(0.35) rotate(-30deg); }
+      35% { opacity: 1; transform: scale(1.2) rotate(0deg); }
+      100% { opacity: 0; transform: scale(1.35) rotate(12deg); }
+    }
+
+    @keyframes damageBanner {
+      0% { opacity: 0; transform: translateY(14px) scale(0.75); }
+      20% { opacity: 1; transform: translateY(-6px) scale(1.1); }
+      80% { opacity: 1; transform: translateY(-24px) scale(1); }
+      100% { opacity: 0; transform: translateY(-38px) scale(0.95); }
+    }
+
+    @keyframes heroStrike {
+      0% { transform: translateX(0); }
+      38% { transform: translateX(48px) scale(1.08); }
+      100% { transform: translateX(0); }
+    }
+
+    @keyframes bossStrike {
+      0% { transform: translateX(0); }
+      38% { transform: translateX(-48px) scale(1.08); }
+      100% { transform: translateX(0); }
+    }
+
+    .animate-float { animation: floatMist 3.6s ease-in-out infinite; }
+    .animate-pulse-seal { animation: pulseSeal 2.2s infinite; }
+    .animate-shake { animation: arenaShake 0.5s ease-in-out; }
+    .animate-slash { animation: swordSlash 0.65s ease-out forwards; }
+    .animate-damage { animation: damageBanner 1.3s ease-out forwards; }
+    .animate-hero-strike { animation: heroStrike 0.46s ease-in-out; }
+    .animate-boss-strike { animation: bossStrike 0.46s ease-in-out; }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #EFE5D3; }
+    ::-webkit-scrollbar-thumb { background: #B8A68E; border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 頂部武林狀態列 HUD -->
+  <header id="hud-bar" class="hidden sticky top-0 z-40 bg-[#F7EFE0]/95 backdrop-blur-md border-b-4 border-[#382E26] px-3 py-2 sm:px-6 shadow-md">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+      <!-- 左側：主人公頭像、名號與真氣（HP） -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="bg-[#2B5E44] text-[#FFFDF9] pl-1.5 pr-3 py-1 rounded-full border-2 border-[#382E26] text-xs sm:text-sm font-bold flex items-center gap-2 shadow-sm">
+          <div id="hud-avatar" class="w-6 h-6 rounded-full bg-[#FCF9F2] border border-[#382E26] overflow-hidden flex items-center justify-center shrink-0">
+            <!-- 動態渲染少俠/女俠小頭像 -->
+          </div>
+          <span id="hud-player-name" class="font-wuxia max-w-[110px] sm:max-w-[160px] truncate">青竹少俠</span>
+        </div>
+
+        <!-- 3 格童心真氣（HP） -->
+        <div class="flex items-center bg-[#FCF9F2] px-2.5 py-1 rounded-full border-2 border-[#382E26]" title="童心真氣（答錯會損耗1格）">
+          <span class="text-xs font-black text-[#574E46] mr-1.5 hidden sm:inline font-wuxia">童心真氣</span>
+          <div id="hud-hearts" class="flex items-center gap-1 text-base sm:text-lg leading-none">
+            <!-- 動態渲染 -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 中央：武林積分與一炷香計時器 -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="bg-[#FDF3D7] px-3 py-1 rounded-full border-2 border-[#382E26] flex items-center gap-1.5">
+          <span class="text-sm">🏮</span>
+          <span class="text-xs sm:text-sm font-black text-[#8C5A1A] font-wuxia"><span id="hud-score">0</span> / 100 分</span>
+        </div>
+
+        <button id="timer-toggle-btn" onclick="toggleTimer()" class="bg-[#E8F1EE] hover:bg-[#D5E6E0] px-3 py-1 rounded-full border-2 border-[#382E26] flex items-center gap-1.5 text-xs sm:text-sm font-black text-[#2B5E44] transition" title="點擊可暫停/繼續計時">
+          <span id="timer-icon">⏳</span>
+          <span id="hud-timer" class="font-mono">25:00</span>
+        </button>
+      </div>
+
+      <!-- 右側：古琴音效與武林輿圖按鈕 -->
+      <div class="flex items-center gap-2">
+        <button onclick="toggleSound()" id="sound-btn" class="bg-[#FCF9F2] hover:bg-[#EFE5D3] px-2.5 py-1 rounded-full border-2 border-[#382E26] text-xs sm:text-sm font-bold" title="切換古琴音效">
+          🔊
+        </button>
+        <button onclick="goToWorldMap()" id="map-nav-btn" class="wuxia-btn bg-[#B8332A] hover:bg-[#9E2820] text-[#FFFDF9] px-3 py-1 text-xs sm:text-sm font-black font-wuxia flex items-center gap-1">
+          <span>📜</span>
+          <span>武林輿圖</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主舞台容器 -->
+  <main id="app-container" class="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-6 py-5 sm:py-8 flex flex-col justify-center">
+    <!-- 由 JavaScript 動態渲染 -->
+  </main>
+
+  <!-- 真氣耗盡救援視窗 Modal（迷失竹林・調息重整） -->
+  <div id="recovery-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="wuxia-card bg-[#FCF9F2] max-w-md w-full p-6 text-center relative overflow-hidden">
+      <div class="inline-block cinnabar-seal px-3 py-1 text-xs font-black mb-3">
+        🎍 江湖奇遇：迷失竹林・調息重整
+      </div>
+      <div class="my-2 flex justify-center">
+        <!-- 水墨竹林打坐調息插畫 -->
+        <svg class="w-24 h-24 animate-float" viewBox="0 0 120 120" fill="none">
+          <circle cx="60" cy="60" r="52" fill="#E6F0EC" stroke="#382E26" stroke-width="3"/>
+          <!-- 竹竿 -->
+          <line x1="28" y1="18" x2="28" y2="102" stroke="#2B5E44" stroke-width="4"/>
+          <line x1="24" y1="45" x2="32" y2="45" stroke="#1E4230" stroke-width="2.5"/>
+          <line x1="24" y1="75" x2="32" y2="75" stroke="#1E4230" stroke-width="2.5"/>
+          <line x1="92" y1="18" x2="92" y2="102" stroke="#2B5E44" stroke-width="4"/>
+          <line x1="88" y1="40" x2="96" y2="40" stroke="#1E4230" stroke-width="2.5"/>
+          <line x1="88" y1="70" x2="96" y2="70" stroke="#1E4230" stroke-width="2.5"/>
+          <!-- 太極氣旋符號 -->
+          <circle cx="60" cy="60" r="22" fill="#FCF9F2" stroke="#382E26" stroke-width="2.5"/>
+          <path d="M60 38 A22 22 0 0 1 60 82 A11 11 0 0 1 60 60 A11 11 0 0 0 60 38 Z" fill="#2B5E44"/>
+          <circle cx="60" cy="49" r="3.5" fill="#FCF9F2"/>
+          <circle cx="60" cy="71" r="3.5" fill="#2B5E44"/>
+        </svg>
+      </div>
+      <h3 class="text-xl sm:text-2xl font-black font-wuxia text-[#231F1E] mb-2">童心真氣暫時耗盡！</h3>
+      <p class="text-sm sm:text-base text-[#574E46] mb-4 leading-relaxed">
+        一陣山嵐把你捲入幽深竹林！莫慌，盤膝靜坐默念沈復宗師心訣：
+        <span class="block mt-2 font-black font-wuxia text-[#2B5E44] bg-[#E8F1EE] py-2 px-3 rounded-xl border-2 border-[#2B5E44]">
+          「見藐小微物，必細察其紋理，故時有物外之趣。」
+        </span>
+      </p>
+
+      <div id="recovery-countdown-box" class="mb-4">
+        <p class="text-xs font-bold text-[#6E6257] mb-1">調息 20 秒重聚真氣，或確認心訣立即重返江湖：</p>
+        <div class="text-2xl font-black font-wuxia text-[#B8332A]" id="recovery-seconds">20 秒</div>
+      </div>
+
+      <button onclick="completeRecovery()" class="wuxia-btn w-full bg-[#2B5E44] hover:bg-[#224B36] text-[#FFFDF9] font-black font-wuxia py-3 px-5 text-base flex items-center justify-center gap-2">
+        <span>🔥</span>
+        <span>心訣已悟！重聚 1 格童心真氣</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 古風捲軸提示框（取代 alert） -->
+  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300">
+    <div id="toast-content" class="bg-[#231F1E] text-[#FCF9F2] px-5 py-3 rounded-xl border-2 border-[#B8863B] shadow-2xl text-sm font-bold flex items-center gap-2">
+      <span id="toast-icon">📜</span>
+      <span id="toast-text">江湖傳書</span>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * 古風武俠版四大江湖據點與完整 10 題題庫
+     * ============================================================================
+     */
+    const STAGES = [
+      {
+        id: 1,
+        code: "據點壹",
+        name: "雷鳴谷",
+        subtitle: "夏蚊成雷・聽風辨位",
+        themeColor: "#2B5E44",
+        bgTint: "#E4EFEA",
+        badgeName: "聽風令",
+        badgeIcon: "🎐",
+        questionIds: [1, 2],
+        storyIntro: "暮色四合，你運起輕功踏入幽深草谷，頭頂忽傳如雷貫耳的轟鳴聲！前方「聲波迷霧陣」阻路，唯有聽懂古文暗語，方能奪得【聽風令】破陣而出。"
+      },
+      {
+        id: 2,
+        code: "據點貳",
+        name: "草間擂台",
+        subtitle: "二蟲鬥草間・微觀論劍",
+        themeColor: "#B8332A",
+        bgTint: "#F9E6E4",
+        badgeName: "草間劍印",
+        badgeIcon: "⚔️",
+        isBattleStage: true,
+        questionIds: [3, 4, 5],
+        storyIntro: "穿過雷鳴谷，竹葉與草莖劇烈震顫！你誤闖微觀武林的「草間比武擂台」——叢草為竹林，蟲蟻為異獸，草叢雙蟲霸主正擺開架式！答對武學真諦即可出劍制敵！"
+      },
+      {
+        id: 3,
+        code: "據點參",
+        name: "凹洞秘境",
+        subtitle: "土牆神仙與蝦蟆・秘境奇遇",
+        themeColor: "#B8863B",
+        bgTint: "#F7EED6",
+        badgeName: "凹洞玄符",
+        badgeIcon: "🧿",
+        questionIds: [6, 7],
+        storyIntro: "贏得草間論劍後，你施展壁虎游牆功登上高聳的「土牆凹洞」。原以為能在此觀雲品茗，卻目睹一場驚心動魄的突襲事件！"
+      },
+      {
+        id: 4,
+        code: "據點肆",
+        name: "樹蔭總壇",
+        subtitle: "驅逐危機與物外之趣・宗師試煉",
+        themeColor: "#382E26",
+        bgTint: "#EAE3D5",
+        badgeName: "神遊宗師印",
+        badgeIcon: "🏮",
+        questionIds: [8, 9, 10],
+        storyIntro: "你安然自土牆凹洞撤離，抵達微觀武林的「樹蔭總壇」。只要通過最後兩道心法試煉，並寫下你的微觀奇想，便能重返原身、名震江湖！"
+      }
+    ];
+
+    const QUESTIONS = [
+      // 第一關：雷鳴谷
+      {
+        id: 1,
+        stageId: 1,
+        type: "choice",
+        typeLabel: "心法試煉・基礎選擇",
+        points: 10,
+        prompt: "迷霧石碑上刻著：「夏蚊成雷，私擬作群鶴舞空。」如果想在微觀江湖中聽懂這句話的真實意思，下列哪一個字詞解釋最正確？",
+        options: [
+          { key: "A", text: "私：自私自利，不願與同門分享" },
+          { key: "B", text: "擬：比擬、想像，在心裡把蚊群想成白鶴" },
+          { key: "C", text: "舞：揮舞兵器，準備驅趕蚊蟲" },
+          { key: "D", text: "成：練成神功，蚊子學會了打雷的聲音" }
+        ],
+        correctKey: "B",
+        successMsg: "【聽風辨位】啟動！你識破聲波幻陣，雲霧散開，內力精進！",
+        hintMsg: "遭蚊群聲波震退半步！心訣提示：這裡是作者「心裡暗自想像」，並非真有白鶴或自私之意。",
+        explanation: "「私」在此作副詞，意思是「暗自、私下」；「擬」是「比擬、想像」。作者把夏夜成群飛舞、嗡嗡作響的蚊子，在心中比擬成白鶴在空中飛舞，展現「物外之趣」。"
+      },
+      {
+        id: 2,
+        stageId: 1,
+        type: "choice",
+        typeLabel: "心法試煉・基礎選擇",
+        points: 10,
+        prompt: "破陣之際，青石板浮現兩行古文：「心之所向，則或千或百果然鶴也」與「項為之強」。這兩句中的「之」字，用法分別是什麼？",
+        options: [
+          { key: "A", text: "都是代詞，指代「白鶴」" },
+          { key: "B", text: "都是助詞，翻譯成「的」" },
+          { key: "C", text: "前者是助詞「的」；後者是代詞，指「仰頭看蚊子這件事」" },
+          { key: "D", text: "前者是動詞「前往」；後者是助詞「的」" }
+        ],
+        correctKey: "C",
+        successMsg: "陣眼已破！你穩穩穿過雷鳴谷，奪得武林令牌【聽風令】，直奔草間擂台！",
+        hintMsg: "脖頸微微發僵！思索一下：「心＿＿所向」與「脖子因為＿＿（這件事）而僵硬」，兩個『之』指涉相同嗎？",
+        explanation: "「心之所向」的「之」為結構助詞，可譯為「的」；「項為之強」的「之」為代詞，代指前面「昂首觀之（抬頭看蚊飛）」這件事，「強」通「僵」，僵硬之意。"
+      },
+
+      // 第二關：草間擂台（武林比武格鬥主場）
+      {
+        id: 3,
+        stageId: 2,
+        type: "choice",
+        typeLabel: "論劍第一式：先制試探",
+        points: 10,
+        battleMove: "明察秋毫斬",
+        enemyCounterMove: "草葉暗器",
+        prompt: "擂台司儀高喊：「以叢草為林，以蟲蟻為獸，以土礫凸者為邱，凹者為壑。」這段話運用了哪一種核心寫作手法，讓平凡草地瞬間化作奇幻武林？",
+        options: [
+          { key: "A", text: "借代與對偶，用華麗詞藻描寫真實森林" },
+          { key: "B", text: "想像與誇飾（物我轉化），將微小景物放大成山水猛獸" },
+          { key: "C", text: "倒裝與設問，透過自問自答製造緊張氣氛" },
+          { key: "D", text: "映襯與反諷，批評世人不懂得保護自然" }
+        ],
+        correctKey: "B",
+        successMsg: "絕招【明察秋毫斬】出鞘！一道青竹劍氣劈開草浪，精準看穿戰場比例尺，削去對手 1 格氣血！",
+        hintMsg: "中了對手【草葉暗器】！留意腳下土礫：作者把小草看成樹林、小蟲看成野獸，正是將微物「放大想像」喔！",
+        explanation: "作者透過豐富的想像力與誇飾手法，以小見大，將叢草、蟲蟻、高低起伏的土石分別轉化為森林、野獸與山丘山谷，營造出「神遊其中，怡然自得」的微觀世界。"
+      },
+      {
+        id: 4,
+        stageId: 2,
+        type: "choice",
+        typeLabel: "論劍第二式：近身交鋒",
+        points: 10,
+        battleMove: "徐煙迷蹤步",
+        enemyCounterMove: "雙蟲夾擊",
+        prompt: "戰況白熱化！雙蟲霸主在竹草間撲擊，你必須參透招式字義方能閃避。下列文句中的字義解釋，哪一項完全正確？",
+        options: [
+          { key: "A", text: "留蚊於素帳中：「素」是指「樸素、簡陋」" },
+          { key: "B", text: "徐噴以煙：「徐」是指「慢慢地」" },
+          { key: "C", text: "果如鶴唳雲端：「唳」是指「哭泣、流淚」" },
+          { key: "D", text: "方出神：「方」是指「方向、方位」" }
+        ],
+        correctKey: "B",
+        successMsg: "身法【徐煙迷蹤步】施展！你借著輕煙掩護反手一劍，逼得對手連退三步！",
+        hintMsg: "遭到【雙蟲夾擊】震退至草葉邊緣！密語提示：「素」是白色、「唳」是鳥鳴、「方」是正在，再出招一次！",
+        explanation: "(A)「素」為白色；(B)「徐」為慢慢地，正確；(C)「唳」指鳥類高亢鳴叫；(D)「方」為副詞「正、正在」。"
+      },
+      {
+        id: 5,
+        stageId: 2,
+        type: "scenario",
+        typeLabel: "論劍第三式：萬劍歸宗（情境判斷）",
+        points: 10,
+        battleMove: "神遊物外・萬劍歸宗奧義",
+        enemyCounterMove: "土礫震盪波",
+        prompt: "【草間擂台・決勝時刻】你在竹草間正看得入神（「神遊其中，怡然自得」），突然地面劇烈搖晃、煙塵四起——原來有龐然大物逼近！此時作為一名合格的「微觀俠客」，下列哪一種判斷最符合沈復在文中的心境與反應？",
+        options: [
+          { key: "A", text: "立刻認定大難臨頭，嚇得施展輕功逃出草叢、再也不敢觀察" },
+          { key: "B", text: "瞬間進入戲劇化的想像視角，把眼前的突發狀況看作「拔山倒樹」的奇觀，先驚訝再看清真相" },
+          { key: "C", text: "拿出尺規精準測量土礫與小蟲的實際公分數，糾正自己剛才的錯覺" },
+          { key: "D", text: "抱怨草地太雜亂，決定拔劍把所有土礫與雜草全部剷平" }
+        ],
+        correctKey: "B",
+        successMsg: "轟隆！【神遊物外・萬劍歸宗奧義】真氣全開！你以想像力接住「拔山倒樹」巨浪，草間擂台大獲全勝！",
+        hintMsg: "受到【土礫震盪波】反震！差一招便能破敵：回想沈復初見龐然大物時，是不是先想像成「拔山倒樹而來」，接著才看清是一隻癩蝦蟆？",
+        explanation: "沈復在面對突發變故時，並非純粹恐懼或理性掃興，而是先以誇飾想像（「拔山倒樹而來」）感受震撼，緊接著才「蓋一癩蝦蟆也」看清原貌，這正是童心視角最迷人之處。"
+      },
+
+      // 第三關：凹洞秘境
+      {
+        id: 6,
+        stageId: 3,
+        type: "choice",
+        typeLabel: "秘境推演・基礎選擇",
+        points: 10,
+        prompt: "秘境石壁銘刻著：「一日，見二蟲鬥草間，觀之，興正濃，忽有龐然大物拔山倒樹而來，蓋一癩蝦蟆也，舌一吐而二蟲盡為所吞。」下列關於這段文字的敘述，何者正確？",
+        options: [
+          { key: "A", text: "「龐然大物」真的是體型像山一樣巨大的神獸" },
+          { key: "B", text: "「蓋」在這裡的意思是「覆蓋、遮住」" },
+          { key: "C", text: "「二蟲盡為所吞」是表示兩隻小蟲全都被蝦蟆吃掉了" },
+          { key: "D", text: "作者看到二蟲被吞後，覺得非常有趣而拍手叫好" }
+        ],
+        correctKey: "C",
+        successMsg: "石門應聲開啟！你看清了秘境事件的來龍去脈，準備迎戰最後的江湖決斷！",
+        hintMsg: "小心蝦蟆長舌突襲！密語提示：「盡」是全部、「為所吞」是被吞掉；且作者後來可是氣得「鞭數十」喔！",
+        explanation: "(A)「龐然大物」是相對於小蟲與微觀視角而言的蝦蟆；(B)「蓋」在此為句首連詞，表推斷原因「原來是」；(C)「為……所……」表被動，指兩隻蟲全被蝦蟆吞食，正確；(D)作者因正看得興起卻被打斷，感到驚怒而驅逐蝦蟆。"
+      },
+      {
+        id: 7,
+        stageId: 3,
+        type: "scenario",
+        typeLabel: "江湖抉擇・情境判斷",
+        points: 10,
+        prompt: "【凹洞突發奇變】你正沉浸在「二蟲鬥草間」的精彩對決中，卻眼睜睜看著蝦蟆一口吞掉兩隻小蟲。若依循沈復的俠義心腸與行為分寸，接下來最合理的反應是什麼？",
+        options: [
+          { key: "A", text: "「太可惡了！我要把它捉進囚籠裡，永遠不放它出來。」" },
+          { key: "B", text: "「雖然嚇了一跳、也有點氣它破壞了好戲，但折根細草鞭打幾十下趕往別院就好，畢竟萬物皆有生機。」" },
+          { key: "C", text: "「蝦蟆功力更強，我乾脆改拜蝦蟆為師好了。」" },
+          { key: "D", text: "「早知道就不看蟲子比武了，真是白費工夫。」" }
+        ],
+        correctKey: "B",
+        successMsg: "侠氣與仁心兼備！你展現了既有童真正義感、又不失溫柔分寸的氣度，凹洞秘境破關！",
+        hintMsg: "留意沈復後來的招式是「鞭數十，驅之別院」——他並未傷其性命，只是略施薄懲並趕走牠喔！",
+        explanation: "「神定，捉蝦蟆，鞭數十，驅之別院」呈現了兒童純真的正義感與惻隱之心——生氣它吞食二蟲、打斷雅興，但懲罰僅止於用細草鞭打幾十下並趕到別的院子，並未傷害其性命。"
+      },
+
+      // 第四關：樹蔭總壇
+      {
+        id: 8,
+        stageId: 4,
+        type: "choice",
+        typeLabel: "宗師心法・基礎選擇",
+        points: 10,
+        prompt: "總壇寶匣的最後一道機關鎖刻著全篇總綱：沈復在開頭點明自己能「見藐小微物，必細察其紋理，故時有物外之趣」。這句話揭示了獲得「物外之趣」的兩大心法，請問是哪兩項？",
+        options: [
+          { key: "A", text: "名貴的千里鏡 ＋ 師父的講解" },
+          { key: "B", text: "細心觀察細節 ＋ 豐富的想像力" },
+          { key: "C", text: "靜謐的夜晚 ＋ 沒有蚊蟲干擾" },
+          { key: "D", text: "深厚的內力 ＋ 敏捷的輕功身法" }
+        ],
+        correctKey: "B",
+        successMsg: "寶匣「咔噠」應聲而開！你已徹底領悟沈復童趣的無上心法！",
+        hintMsg: "再讀一次總綱前半句「細察其紋理」，加上後文把蚊子想成白鶴、小草想成竹林的神通，是哪兩項能力？",
+        explanation: "「細察其紋理」代表細膩敏銳的觀察力，「私擬作……」「以……為……」則代表天馬行空的想像力，兩者結合便能從平凡事物中體會「物外之趣」。"
+      },
+      {
+        id: 9,
+        stageId: 4,
+        type: "scenario",
+        typeLabel: "紅塵歷練・情境判斷",
+        points: 10,
+        prompt: "【重返現代江湖】結束微觀冒險回到現代學堂後，你發現書案上有一排橡皮擦屑、幾滴水珠，或窗邊一隻正在行進的小螞蟻。下列哪一種心境最能體現〈兒時記趣〉的「物外之趣」？",
+        options: [
+          { key: "A", text: "「這隻螞蟻步法真慢，身長大概只有 0.5 公分。」" },
+          { key: "B", text: "「書案太凌亂了，趕緊把橡皮擦屑掃進竹簍。」" },
+          { key: "C", text: "「那排橡皮擦屑簡直是崑崙雪山，小螞蟻正背著行囊翻越雪嶺準備攻頂呢！」" },
+          { key: "D", text: "「真乏味，為何下課鐘聲遲遲不響？」" }
+        ],
+        correctKey: "C",
+        successMsg: "妙哉！你成功將「物外之趣」帶回現代紅塵，準備揮毫寫下你的宗師微觀劇場！",
+        hintMsg: "思索看看，哪一個選項把眼前的微物「放大想像成另一座壯闊江湖」？",
+        explanation: "(A)為客觀測量，(B)(D)為日常瑣碎或無聊感，唯有(C)透過細察微物並賦予戲劇化想像，將平凡桌面轉化為雪山探險，最契合「物外之趣」。"
+      },
+      {
+        id: 10,
+        stageId: 4,
+        type: "creative",
+        typeLabel: "壓軸奧義・微觀江湖創作（0～10 分）",
+        points: 10,
+        prompt: "【最終奧義：我的現代「物外之趣」微觀江湖】\n恭喜少俠／女俠行至總壇！現在輪到你化身現代版沈復。請在學堂、書房或校園角落挑一個微小平凡之物（例如：文具盒裡的筆尺、地面裂縫與螞蟻、水窪裡的落葉、衣袖上的線頭等），用 30～60 字寫出你「放大觀察」後的奇幻武林畫面！",
+        exampleText: "「我凝視書桌上的幾粒橡皮擦屑與一支直尺，頓覺眼前是一座白雪皚皚的崑崙峽谷，而手中自動鉛筆正化作一艘破冰樓船，緩緩駛進雪原開闢新航道！」"
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * 遊戲核心狀態
+     * ============================================================================
+     */
+    const gameState = {
+      screen: "title", // 'title' | 'map' | 'stage' | 'victory'
+      gender: "boy", // 'boy' (青衫少俠) | 'girl' (紅衣女俠)
+      playerName: "",
+      hp: 3,
+      maxHp: 3,
+      score: 0,
+      timeLeft: 25 * 60, // 25 分鐘 = 1500 秒
+      timerRunning: false,
+      timerInterval: null,
+      recoveryInterval: null,
+      soundEnabled: true,
+
+      unlockedStage: 1,
+      clearedStages: [],
+      currentStageId: 1,
+      currentQuestionIdxInStage: 0,
+
+      questionRecords: {},
+      currentFeedback: null,
+      wrongOptionsTried: [],
+
+      battleEffect: null, // 'hero-attack' | 'enemy-attack' | null
+      battleFloatingText: null,
+      showCreativeExample: false
+    };
+
+    function getDisplayPlayerName() {
+      const trimmed = (gameState.playerName || "").trim();
+      if (trimmed) return trimmed;
+      return gameState.gender === "girl" ? "月白女俠" : "青竹少俠";
+    }
+
+    function getRoleTitleLabel() {
+      return gameState.gender === "girl" ? "女俠" : "少俠";
+    }
+
+    /**
+     * ============================================================================
+     * 古風主角立繪與頭像 SVG 元件庫（男少俠 / 女俠客）
+     * ============================================================================
+     */
+    function getHeroPortraitSVG(gender, sizeClass = "w-28 h-28", flip = false) {
+      const transformAttr = flip ? 'transform="scale(-1, 1) translate(-120, 0)"' : "";
+      if (gender === "girl") {
+        // 女俠客：月白搭配朱砂紅勁裝、高馬尾髮帶飛揚、手持雙短刃
+        return `
+          <svg class="${sizeClass}" viewBox="0 0 120 120" fill="none">
+            <g ${transformAttr}>
+              <!-- 背後飛揚朱紅髮帶 -->
+              <path d="M46 32 Q20 26 12 42 Q26 44 44 40 Z" fill="#B8332A" stroke="#382E26" stroke-width="2.5"/>
+              <path d="M45 36 Q18 42 15 58 Q28 54 45 43 Z" fill="#D9483B" stroke="#382E26" stroke-width="2.5"/>
+              <!-- 高馬尾烏髮 -->
+              <path d="M44 26 Q24 22 20 48 Q32 46 46 36 Z" fill="#231F1E" stroke="#382E26" stroke-width="2.5"/>
+              <!-- 俠女勁裝衣袍（月白與朱紅） -->
+              <path d="M38 62 L82 62 L90 106 L30 106 Z" fill="#FCF9F2" stroke="#382E26" stroke-width="2.8"/>
+              <path d="M46 62 L60 82 L74 62" fill="#B8332A" stroke="#382E26" stroke-width="2.5"/>
+              <rect x="36" y="78" width="48" height="8" rx="3" fill="#B8332A" stroke="#382E26" stroke-width="2.5"/>
+              <!-- 臉部與英氣眉眼 -->
+              <circle cx="60" cy="42" r="19" fill="#FDE6C4" stroke="#382E26" stroke-width="2.8"/>
+              <path d="M41 38 Q48 22 60 22 Q73 22 79 38 Q71 31 60 32 Q49 31 41 38 Z" fill="#231F1E"/>
+              <path d="M51 39 L57 41 M65 41 L71 39" stroke="#231F1E" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="54" cy="44" r="2.3" fill="#231F1E"/>
+              <circle cx="68" cy="44" r="2.3" fill="#231F1E"/>
+              <path d="M57 51 Q61 54 65 51" stroke="#B8332A" stroke-width="2.2" stroke-linecap="round"/>
+              <!-- 手持古風雙短刃 / 竹葉刃 -->
+              <path d="M82 68 L108 42 L102 36 L77 63 Z" fill="#E2E8F0" stroke="#382E26" stroke-width="2.5"/>
+              <line x1="76" y1="59" x2="85" y2="68" stroke="#B8863B" stroke-width="4" stroke-linecap="round"/>
+              <path d="M38 72 L16 54 L21 49 L42 67 Z" fill="#CBD5E1" stroke="#382E26" stroke-width="2.2"/>
+            </g>
+          </svg>
+        `;
+      } else {
+        // 男少俠：青竹綠江湖劍客、束髮冠帶、背負竹葉青鋒劍
+        return `
+          <svg class="${sizeClass}" viewBox="0 0 120 120" fill="none">
+            <g ${transformAttr}>
+              <!-- 背後竹葉青鋒劍鞘 -->
+              <path d="M26 24 L94 94 L88 100 L20 30 Z" fill="#5C4033" stroke="#382E26" stroke-width="2.5"/>
+              <circle cx="24" cy="27" r="5" fill="#B8863B" stroke="#382E26" stroke-width="2"/>
+              <!-- 飄逸青衫披風 -->
+              <path d="M36 62 L84 62 L92 106 L28 106 Z" fill="#2B5E44" stroke="#382E26" stroke-width="2.8"/>
+              <path d="M47 62 L60 84 L73 62" fill="#FCF9F2" stroke="#382E26" stroke-width="2.5"/>
+              <rect x="35" y="78" width="50" height="8" rx="3" fill="#B8863B" stroke="#382E26" stroke-width="2.5"/>
+              <!-- 臉部與劍眉 -->
+              <circle cx="60" cy="42" r="19" fill="#FDE6C4" stroke="#382E26" stroke-width="2.8"/>
+              <!-- 少俠束髮與青竹頭巾 -->
+              <path d="M41 37 Q46 21 60 21 Q74 21 79 37 Q69 30 60 30 Q51 30 41 37 Z" fill="#231F1E"/>
+              <rect x="53" y="15" width="14" height="8" rx="3" fill="#2B5E44" stroke="#382E26" stroke-width="2.2"/>
+              <path d="M42 32 Q60 28 78 32" stroke="#2B5E44" stroke-width="4"/>
+              <path d="M51 39 L57 40.5 M65 40.5 L71 39" stroke="#231F1E" stroke-width="2.3" stroke-linecap="round"/>
+              <circle cx="54" cy="44" r="2.3" fill="#231F1E"/>
+              <circle cx="68" cy="44" r="2.3" fill="#231F1E"/>
+              <path d="M56 51 Q61 54 66 51" stroke="#382E26" stroke-width="2.2" stroke-linecap="round"/>
+              <!-- 手持竹葉青鋒劍 -->
+              <path d="M82 68 L112 36 L105 30 L76 62 Z" fill="#A7F3D0" stroke="#382E26" stroke-width="2.5"/>
+              <line x1="75" y1="58" x2="85" y2="68" stroke="#B8863B" stroke-width="4.5" stroke-linecap="round"/>
+            </g>
+          </svg>
+        `;
+      }
+    }
+
+    function getHeroMiniAvatarSVG(gender) {
+      if (gender === "girl") {
+        return `
+          <svg class="w-full h-full" viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="21" r="12" fill="#FDE6C4" stroke="#382E26" stroke-width="2"/>
+            <path d="M8 18 Q13 8 20 8 Q27 8 32 18 Q26 14 20 14 Q14 14 8 18 Z" fill="#231F1E"/>
+            <circle cx="31" cy="11" r="4" fill="#B8332A" stroke="#382E26" stroke-width="1.5"/>
+            <circle cx="16" cy="22" r="1.6" fill="#231F1E"/>
+            <circle cx="24" cy="22" r="1.6" fill="#231F1E"/>
+          </svg>
+        `;
+      }
+      return `
+        <svg class="w-full h-full" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="21" r="12" fill="#FDE6C4" stroke="#382E26" stroke-width="2"/>
+          <path d="M8 18 Q13 8 20 8 Q27 8 32 18" fill="#231F1E"/>
+          <rect x="15" y="5" width="10" height="5" rx="2" fill="#2B5E44" stroke="#382E26" stroke-width="1.5"/>
+          <circle cx="16" cy="22" r="1.6" fill="#231F1E"/>
+          <circle cx="24" cy="22" r="1.6" fill="#231F1E"/>
+        </svg>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * Web Audio API 古風五聲音階合成音效引擎（免外部音檔）
+     * ============================================================================
+     */
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function playSound(type) {
+      if (!gameState.soundEnabled) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime;
+
+        if (type === "click") {
+          // 木魚／竹簡輕敲聲
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.frequency.setValueAtTime(587.33, now); // D5
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.07); // G5
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } else if (type === "correct") {
+          // 古琴／琵琶五聲音階撥弦（宮商角徵羽：C5-D5-E5-G5）
+          const notes = [523.25, 587.33, 659.25, 783.99];
+          notes.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "triangle";
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.frequency.setValueAtTime(freq, now + idx * 0.075);
+            gain.gain.setValueAtTime(0.16, now + idx * 0.075);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.075 + 0.28);
+            osc.start(now + idx * 0.075);
+            osc.stop(now + idx * 0.075 + 0.28);
+          });
+        } else if (type === "slash") {
+          // 劍氣破空斬擊聲 + 清脆古琴尾音
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sawtooth";
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.frequency.setValueAtTime(1046.5, now);
+          osc.frequency.exponentialRampToValueAtTime(150, now + 0.24);
+          gain.gain.setValueAtTime(0.22, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        } else if (type === "wrong") {
+          // 受擊低沉戰鼓聲
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.frequency.setValueAtTime(165, now);
+          osc.frequency.exponentialRampToValueAtTime(68, now + 0.28);
+          gain.gain.setValueAtTime(0.28, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        } else if (type === "victory") {
+          // 凱旋五聲古樂（C5 - E5 - G5 - A5 - C6）
+          const notes = [523.25, 659.25, 783.99, 880.0, 1046.5];
+          notes.forEach((freq, idx) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = "triangle";
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.frequency.setValueAtTime(freq, now + idx * 0.11);
+            g.gain.setValueAtTime(0.18, now + idx * 0.11);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.42);
+            o.start(now + idx * 0.11);
+            o.stop(now + idx * 0.11 + 0.42);
+          });
+        }
+      } catch (e) {
+        // 忽略自動播放政策限制
+      }
+    }
+
+    function toggleSound() {
+      gameState.soundEnabled = !gameState.soundEnabled;
+      document.getElementById("sound-btn").textContent = gameState.soundEnabled ? "🔊" : "🔇";
+      showToast(gameState.soundEnabled ? "已開啟古琴劍鳴音效" : "已切換為靜音修煉模式", gameState.soundEnabled ? "🔊" : "🔇");
+    }
+
+    /**
+     * ============================================================================
+     * 一炷香倒數計時器與江湖傳書提示
+     * ============================================================================
+     */
+    function startTimer() {
+      if (gameState.timerInterval) clearInterval(gameState.timerInterval);
+      gameState.timerRunning = true;
+      updateTimerUI();
+      gameState.timerInterval = setInterval(() => {
+        if (!gameState.timerRunning) return;
+        if (gameState.timeLeft > 0) {
+          gameState.timeLeft--;
+          updateTimerUI();
+        } else {
+          clearInterval(gameState.timerInterval);
+          gameState.timerRunning = false;
+          showToast("二十五分鐘一炷香已燃盡！仍可繼續完成剩餘歷練！", "⏳");
+        }
+      }, 1000);
+    }
+
+    function toggleTimer() {
+      playSound("click");
+      gameState.timerRunning = !gameState.timerRunning;
+      updateTimerUI();
+      showToast(gameState.timerRunning ? "計時器繼續運行" : "計時器已暫停調息", gameState.timerRunning ? "▶️" : "⏸️");
+    }
+
+    function updateTimerUI() {
+      const mins = Math.floor(gameState.timeLeft / 60);
+      const secs = gameState.timeLeft % 60;
+      const formatted = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      const timerEl = document.getElementById("hud-timer");
+      const iconEl = document.getElementById("timer-icon");
+      if (timerEl) timerEl.textContent = formatted;
+      if (iconEl) iconEl.textContent = gameState.timerRunning ? "⏳" : "⏸️";
+    }
+
+    function showToast(text, icon = "📜") {
+      const box = document.getElementById("toast-box");
+      document.getElementById("toast-text").textContent = text;
+      document.getElementById("toast-icon").textContent = icon;
+      box.classList.remove("opacity-0", "translate-y-2");
+      box.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(box._hideTimeout);
+      box._hideTimeout = setTimeout(() => {
+        box.classList.remove("opacity-100", "translate-y-0");
+        box.classList.add("opacity-0", "translate-y-2");
+      }, 2700);
+    }
+
+    function updateHUD() {
+      const hud = document.getElementById("hud-bar");
+      if (gameState.screen === "title") {
+        hud.classList.add("hidden");
+        return;
+      }
+      hud.classList.remove("hidden");
+      document.getElementById("hud-avatar").innerHTML = getHeroMiniAvatarSVG(gameState.gender);
+      document.getElementById("hud-player-name").textContent = getDisplayPlayerName();
+      document.getElementById("hud-score").textContent = gameState.score;
+
+      // 渲染 3 格童心真氣（HP）
+      const heartsContainer = document.getElementById("hud-hearts");
+      let heartsHTML = "";
+      for (let i = 1; i <= gameState.maxHp; i++) {
+        if (i <= gameState.hp) {
+          heartsHTML += `<span class="inline-block transition-transform duration-300 scale-100">❤️</span>`;
+        } else {
+          heartsHTML += `<span class="inline-block opacity-30 grayscale scale-90">🤍</span>`;
+        }
+      }
+      heartsContainer.innerHTML = heartsHTML;
+
+      const mapBtn = document.getElementById("map-nav-btn");
+      if (gameState.screen === "map") {
+        mapBtn.classList.add("opacity-65");
+      } else {
+        mapBtn.classList.remove("opacity-65");
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 遊戲流程控制
+     * ============================================================================
+     */
+    function selectGender(gender) {
+      playSound("click");
+      gameState.gender = gender;
+      render();
+    }
+
+    function startAdventure() {
+      playSound("correct");
+      const nameInput = document.getElementById("player-name-input");
+      gameState.playerName = nameInput ? nameInput.value.trim() : "";
+      gameState.screen = "map";
+      startTimer();
+      render();
+    }
+
+    function goToWorldMap() {
+      playSound("click");
+      gameState.screen = "map";
+      gameState.currentFeedback = null;
+      gameState.wrongOptionsTried = [];
+      render();
+    }
+
+    function enterStage(stageId) {
+      if (stageId > gameState.unlockedStage) {
+        playSound("wrong");
+        showToast("請先破除前方據點機關，方能解鎖此處！", "🔒");
+        return;
+      }
+      playSound("click");
+      const stage = STAGES.find(s => s.id === stageId);
+      gameState.currentStageId = stageId;
+
+      const firstUnansweredIdx = stage.questionIds.findIndex(qId => !gameState.questionRecords[qId]?.answered);
+      gameState.currentQuestionIdxInStage = firstUnansweredIdx !== -1 ? firstUnansweredIdx : 0;
+      gameState.currentFeedback = null;
+      gameState.wrongOptionsTried = [];
+      gameState.battleEffect = null;
+      gameState.battleFloatingText = null;
+      gameState.screen = "stage";
+      render();
+    }
+
+    function submitOption(optionKey) {
+      const stage = STAGES.find(s => s.id === gameState.currentStageId);
+      const qId = stage.questionIds[gameState.currentQuestionIdxInStage];
+      const question = QUESTIONS.find(q => q.id === qId);
+
+      if (gameState.questionRecords[qId]?.answered) return;
+
+      const isCorrect = optionKey === question.correctKey;
+
+      if (isCorrect) {
+        const hadWrongBefore = gameState.wrongOptionsTried.length > 0;
+        const earned = hadWrongBefore ? 7 : question.points;
+
+        gameState.questionRecords[qId] = {
+          answered: true,
+          firstTryWrong: hadWrongBefore,
+          earnedPoints: earned
+        };
+        gameState.score += earned;
+
+        if (stage.isBattleStage) {
+          playSound("slash");
+          gameState.battleEffect = "hero-attack";
+          gameState.battleFloatingText = {
+            text: `⚔️ ${question.battleMove}！破防 -${earned}00`,
+            color: "#B8332A"
+          };
+        } else {
+          playSound("correct");
+        }
+
+        gameState.currentFeedback = {
+          isCorrect: true,
+          message: question.successMsg,
+          explanation: question.explanation,
+          pointsEarned: earned,
+          hadWrongBefore
+        };
+      } else {
+        if (!gameState.wrongOptionsTried.includes(optionKey)) {
+          gameState.wrongOptionsTried.push(optionKey);
+        }
+        gameState.hp = Math.max(0, gameState.hp - 1);
+
+        if (stage.isBattleStage) {
+          playSound("wrong");
+          gameState.battleEffect = "enemy-attack";
+          gameState.battleFloatingText = {
+            text: `💢 ${question.enemyCounterMove}！真氣 -1`,
+            color: "#B8332A"
+          };
+        } else {
+          playSound("wrong");
+        }
+
+        gameState.currentFeedback = {
+          isCorrect: false,
+          message: question.hintMsg
+        };
+
+        if (gameState.hp === 0) {
+          setTimeout(() => {
+            openRecoveryModal();
+          }, 450);
+        }
+      }
+
+      render();
+    }
+
+    function openRecoveryModal() {
+      const modal = document.getElementById("recovery-modal");
+      modal.classList.remove("hidden");
+      let sec = 20;
+      const secEl = document.getElementById("recovery-seconds");
+      secEl.textContent = `${sec} 秒`;
+
+      if (gameState.recoveryInterval) clearInterval(gameState.recoveryInterval);
+      gameState.recoveryInterval = setInterval(() => {
+        sec--;
+        if (sec > 0) {
+          secEl.textContent = `${sec} 秒`;
+        } else {
+          clearInterval(gameState.recoveryInterval);
+          completeRecovery();
+        }
+      }, 1000);
+    }
+
+    function completeRecovery() {
+      if (gameState.recoveryInterval) clearInterval(gameState.recoveryInterval);
+      document.getElementById("recovery-modal").classList.add("hidden");
+      if (gameState.hp === 0) {
+        gameState.hp = 1;
+        playSound("correct");
+        showToast("調息完成！重聚 1 格童心真氣 ❤️", "🎍");
+        render();
+      }
+    }
+
+    function submitCreativeChallenge(rubricPoints, rubricTitle) {
+      const inputEl = document.getElementById("creative-textarea");
+      const text = inputEl ? inputEl.value.trim() : "";
+
+      if (text.length < 10) {
+        playSound("wrong");
+        showToast(`請${getRoleTitleLabel()}先揮毫至少 10 個字的微觀奇想，再領取積分！`, "🖌️");
+        if (inputEl) inputEl.focus();
+        return;
+      }
+
+      const qId = 10;
+      const prevEarned = gameState.questionRecords[qId]?.earnedPoints || 0;
+      gameState.score = gameState.score - prevEarned + rubricPoints;
+
+      gameState.questionRecords[qId] = {
+        answered: true,
+        firstTryWrong: false,
+        earnedPoints: rubricPoints,
+        userText: text,
+        rubricTitle: rubricTitle
+      };
+
+      playSound("victory");
+      gameState.currentFeedback = {
+        isCorrect: true,
+        message: `妙筆生花！你獲得「${rubricTitle}」宗師評定（+${rubricPoints} 分），已解鎖【神遊宗師印】！`,
+        explanation: "沈復之所以處處有「物外之趣」，正是因為願意停下腳步「細察其紋理」，並以想像力把日常角落化作大千江湖。",
+        pointsEarned: rubricPoints
+      };
+
+      render();
+    }
+
+    function nextStepInStage() {
+      playSound("click");
+      const stage = STAGES.find(s => s.id === gameState.currentStageId);
+      gameState.currentFeedback = null;
+      gameState.wrongOptionsTried = [];
+      gameState.battleEffect = null;
+      gameState.battleFloatingText = null;
+
+      if (gameState.currentQuestionIdxInStage < stage.questionIds.length - 1) {
+        gameState.currentQuestionIdxInStage++;
+        render();
+      } else {
+        if (!gameState.clearedStages.includes(stage.id)) {
+          gameState.clearedStages.push(stage.id);
+        }
+        if (stage.id < 4) {
+          gameState.unlockedStage = Math.max(gameState.unlockedStage, stage.id + 1);
+          playSound("correct");
+          showToast(`恭喜破除「${stage.name}」！獲得武林令牌【${stage.badgeName}】`, stage.badgeIcon);
+          gameState.screen = "map";
+          render();
+        } else {
+          gameState.timerRunning = false;
+          playSound("victory");
+          gameState.screen = "victory";
+          render();
+        }
+      }
+    }
+
+    function resetGame() {
+      playSound("click");
+      if (gameState.timerInterval) clearInterval(gameState.timerInterval);
+      gameState.screen = "title";
+      gameState.hp = 3;
+      gameState.score = 0;
+      gameState.timeLeft = 25 * 60;
+      gameState.timerRunning = false;
+      gameState.unlockedStage = 1;
+      gameState.clearedStages = [];
+      gameState.currentStageId = 1;
+      gameState.currentQuestionIdxInStage = 0;
+      gameState.questionRecords = {};
+      gameState.currentFeedback = null;
+      gameState.wrongOptionsTried = [];
+      gameState.battleEffect = null;
+      gameState.battleFloatingText = null;
+      render();
+    }
+
+    function copyScoreReport() {
+      const rank = getRankInfo(gameState.score);
+      const creativeText = gameState.questionRecords[10]?.userText || "（尚未揮毫）";
+      const usedSeconds = 25 * 60 - gameState.timeLeft;
+      const usedMins = Math.floor(usedSeconds / 60);
+      const usedSecs = usedSeconds % 60;
+      const roleDesc = gameState.gender === "girl" ? "月白女俠" : "青竹少俠";
+
+      const report = [
+        `🏮【微觀江湖錄：〈兒時記趣〉武俠挑戰戰報】🏮`,
+        `🗡️ 俠客名號：${getDisplayPlayerName()}（${roleDesc}）`,
+        `🏆 武林稱號：${rank.title}`,
+        `⭐ 總積分：${gameState.score} / 100 分`,
+        `❤️ 剩餘真氣：${gameState.hp} / ${gameState.maxHp} 格`,
+        `⏳ 歷練耗時：${usedMins} 分 ${usedSecs} 秒`,
+        `🖌️ 我的現代「物外之趣」微觀江湖：`,
+        `「${creativeText}」`
+      ].join("\n");
+
+      const textarea = document.createElement("textarea");
+      textarea.value = report;
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        playSound("correct");
+        showToast("武林戰報已謄錄至剪貼簿！可呈交師父或分享同門", "📜");
+      } catch (err) {
+        showToast("複製失敗，請手動選取畫面文字分享", "⚠️");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function getRankInfo(score) {
+      const role = getRoleTitleLabel();
+      if (score >= 90) {
+        return {
+          title: "神遊物外・武林大宗師",
+          desc: `恭喜${role}！你的雙眼自帶玄鐵放大鏡，腦海自成萬象江湖，連龐然蝦蟆也擋不住你的神遊劍氣！`,
+          icon: "🏮"
+        };
+      } else if (score >= 70) {
+        return {
+          title: `明察秋毫・微觀名${role === "女俠" ? "女俠" : "俠"}`,
+          desc: `讚嘆${role}！你成功闖過雷鳴谷與草間比武台，已掌握參透古文與洞察萬物的武林秘笈！`,
+          icon: "⚔️"
+        };
+      } else {
+        return {
+          title: `初入草叢・見習${role}`,
+          desc: `雖在竹草間受了些許震盪，但${role}已牢記「細察＋想像」兩大心訣，下回定能逆轉稱霸！`,
+          icon: "🎍"
+        };
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 水墨古風場景插畫 SVG 元件庫
+     * ============================================================================
+     */
+    function getStageIllustrationSVG(stageId) {
+      if (stageId === 1) {
+        // 雷鳴谷：水墨遠山、竹林與群鶴舞空
+        return `
+          <svg class="w-full h-36 sm:h-44 rounded-2xl border-2 border-[#382E26] bg-[#E8F1EE]" viewBox="0 0 380 150" fill="none">
+            <rect width="380" height="150" fill="#E8F1EE"/>
+            <!-- 落日朱砂圓印 -->
+            <circle cx="315" cy="38" r="22" fill="#B8332A" opacity="0.85" stroke="#382E26" stroke-width="2"/>
+            <!-- 水墨遠山 -->
+            <path d="M0 120 Q75 55 155 110 Q235 45 320 105 Q355 80 380 95 L380 150 L0 150 Z" fill="#9BB5AA" opacity="0.55"/>
+            <!-- 群鶴凌空水墨筆觸 -->
+            <path d="M125 46 Q142 30 158 44 Q174 30 190 46" stroke="#231F1E" stroke-width="3" stroke-linecap="round"/>
+            <path d="M202 32 Q215 19 228 31 Q241 19 254 32" stroke="#231F1E" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- 兩側竹影 -->
+            <line x1="28" y1="0" x2="28" y2="150" stroke="#2B5E44" stroke-width="5"/>
+            <line x1="22" y1="45" x2="34" y2="45" stroke="#382E26" stroke-width="2.5"/>
+            <line x1="22" y1="95" x2="34" y2="95" stroke="#382E26" stroke-width="2.5"/>
+            <path d="M28 50 Q48 42 54 52 Q42 56 28 50 Z" fill="#2B5E44"/>
+            <!-- 宣紙銘文卷軸 -->
+            <rect x="85" y="114" width="210" height="24" rx="6" fill="#FCF9F2" stroke="#382E26" stroke-width="2"/>
+            <text x="190" y="130" text-anchor="middle" font-size="12" font-weight="900" fill="#231F1E">「夏蚊成雷，私擬作群鶴舞空」</text>
+          </svg>
+        `;
+      } else if (stageId === 3) {
+        // 凹洞秘境：古風土牆石窟與巨獸蝦蟆
+        return `
+          <svg class="w-full h-36 sm:h-44 rounded-2xl border-2 border-[#382E26] bg-[#F7EED6]" viewBox="0 0 380 150" fill="none">
+            <rect width="380" height="150" fill="#F7EED6"/>
+            <!-- 土牆古磚與石窟凹處 -->
+            <rect x="20" y="18" width="142" height="114" rx="12" fill="#B8863B" stroke="#382E26" stroke-width="2.5"/>
+            <rect x="36" y="34" width="110" height="82" rx="10" fill="#382E26"/>
+            <text x="91" y="79" text-anchor="middle" font-size="13" font-weight="900" fill="#FDE68A">土牆凹處秘境</text>
+            <!-- 草叢與水墨巨獸蝦蟆 -->
+            <path d="M150 130 Q260 104 370 130 L370 150 L150 150 Z" fill="#2B5E44" stroke="#382E26" stroke-width="2.5"/>
+            <g transform="translate(262, 90)">
+              <ellipse cx="0" cy="10" rx="36" ry="22" fill="#4D7C0F" stroke="#231F1E" stroke-width="2.8"/>
+              <circle cx="-14" cy="-8" r="9" fill="#65A30D" stroke="#231F1E" stroke-width="2.5"/>
+              <circle cx="14" cy="-8" r="9" fill="#65A30D" stroke="#231F1E" stroke-width="2.5"/>
+              <circle cx="-14" cy="-8" r="3.5" fill="#FDE047"/>
+              <circle cx="14" cy="-8" r="3.5" fill="#FDE047"/>
+              <path d="M-18 14 Q0 24 18 14" stroke="#231F1E" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+            <text x="262" y="142" text-anchor="middle" font-size="12" font-weight="900" fill="#FCF9F2">龐然大物拔山倒樹！</text>
+          </svg>
+        `;
+      } else {
+        // 樹蔭總壇：古松樹蔭與太極玄鏡
+        return `
+          <svg class="w-full h-36 sm:h-44 rounded-2xl border-2 border-[#382E26] bg-[#EAE3D5]" viewBox="0 0 380 150" fill="none">
+            <rect width="380" height="150" fill="#EAE3D5"/>
+            <!-- 古樹幹與蒼翠華蓋 -->
+            <rect x="68" y="64" width="28" height="76" fill="#5C4033" stroke="#382E26" stroke-width="2.5"/>
+            <circle cx="82" cy="52" r="42" fill="#2B5E44" stroke="#382E26" stroke-width="2.5"/>
+            <circle cx="52" cy="64" r="26" fill="#3A7A59" stroke="#382E26" stroke-width="2.5"/>
+            <circle cx="112" cy="64" r="26" fill="#1F4733" stroke="#382E26" stroke-width="2.5"/>
+            <!-- 古銅玄鏡圖示 -->
+            <g transform="translate(248, 68)">
+              <circle cx="0" cy="0" r="32" fill="#FCF9F2" stroke="#382E26" stroke-width="3"/>
+              <circle cx="0" cy="0" r="24" fill="#FDF3D7" stroke="#B8863B" stroke-width="2.5"/>
+              <line x1="22" y1="22" x2="46" y2="46" stroke="#382E26" stroke-width="6" stroke-linecap="round"/>
+              <text x="0" y="5" text-anchor="middle" font-size="11" font-weight="900" fill="#8C5A1A">物外之趣</text>
+            </g>
+            <path d="M0 150 L0 132 L380 132 L380 150 Z" fill="#2B5E44" stroke="#382E26" stroke-width="2.5"/>
+          </svg>
+        `;
+      }
+    }
+
+    /**
+     * 第二關專屬：水墨武林「草間比武擂台」（二蟲鬥草間）
+     */
+    function renderBattleArenaHTML(stage) {
+      const clearedInStage = stage.questionIds.filter(qId => gameState.questionRecords[qId]?.answered).length;
+      const enemyHp = Math.max(0, 3 - clearedInStage);
+      const qiPercent = Math.min(100, clearedInStage === 3 ? 100 : clearedInStage * 33);
+
+      const arenaShakeClass = gameState.battleEffect === "enemy-attack" ? "animate-shake" : "";
+      const heroAnimClass = gameState.battleEffect === "hero-attack" ? "animate-hero-strike" : "";
+      const bossAnimClass = gameState.battleEffect === "enemy-attack" ? "animate-boss-strike" : "";
+
+      return `
+        <div class="mb-5 rounded-2xl border-3 border-[#382E26] bg-gradient-to-b from-[#DCE8E2] via-[#EFE9DC] to-[#C8D6C3] p-3 sm:p-4 relative overflow-hidden shadow-inner ${arenaShakeClass}">
+          <!-- 擂台頂部：我方真氣條 vs 草叢雙蟲霸主氣血條 -->
+          <div class="grid grid-cols-2 gap-3 sm:gap-6 items-center mb-3 relative z-10">
+            <!-- 我方狀態 -->
+            <div class="bg-[#FCF9F2]/95 p-2.5 rounded-xl border-2 border-[#382E26]">
+              <div class="flex justify-between items-center text-xs font-black text-[#2B5E44] mb-1">
+                <span class="truncate">🗡️ ${getDisplayPlayerName()}</span>
+                <span>真氣 ${qiPercent}%</span>
+              </div>
+              <div class="w-full h-3 bg-[#E5DEC9] rounded-full border border-[#382E26] overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-[#2B5E44] to-[#B8863B] transition-all duration-500" style="width: ${qiPercent}%"></div>
+              </div>
+            </div>
+
+            <!-- 對手狀態 -->
+            <div class="bg-[#FCF9F2]/95 p-2.5 rounded-xl border-2 border-[#382E26]">
+              <div class="flex justify-between items-center text-xs font-black text-[#B8332A] mb-1">
+                <span class="truncate">🦂 草叢雙蟲霸主</span>
+                <span>氣血 ${enemyHp}/3</span>
+              </div>
+              <div class="grid grid-cols-3 gap-1 h-3">
+                ${[1, 2, 3].map(seg => `
+                  <div class="rounded-full border border-[#382E26] transition-all duration-300 ${seg <= enemyHp ? "bg-[#B8332A]" : "bg-[#E5DEC9]"}"></div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+
+          <!-- 水墨竹林擂台中央交鋒視覺 -->
+          <div class="relative h-36 sm:h-40 flex items-end justify-between px-3 sm:px-10 pb-2">
+            <!-- 水墨山水與竹葉背景 -->
+            <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-45" viewBox="0 0 400 150" preserveAspectRatio="none">
+              <path d="M0 150 Q90 65 190 130 Q290 55 400 135 L400 150 Z" fill="#8FA89B"/>
+              <line x1="25" y1="0" x2="25" y2="150" stroke="#2B5E44" stroke-width="5"/>
+              <line x1="375" y1="0" x2="375" y2="150" stroke="#2B5E44" stroke-width="5"/>
+              <path d="M25 40 Q52 28 60 42 Q42 46 25 40 Z" fill="#2B5E44"/>
+              <path d="M375 35 Q348 23 340 37 Q358 41 375 35 Z" fill="#2B5E44"/>
+            </svg>
+
+            <!-- 左側：玩家選定的男少俠或女俠客立繪 -->
+            <div class="relative z-10 flex flex-col items-center ${heroAnimClass}">
+              ${getHeroPortraitSVG(gameState.gender, "w-24 h-24 sm:w-28 sm:h-28", false)}
+              <span class="bg-[#2B5E44] text-[#FFFDF9] text-[11px] font-black font-wuxia px-2.5 py-0.5 rounded-full border border-[#382E26]">
+                ${getDisplayPlayerName()}
+              </span>
+            </div>
+
+            <!-- 中央「論劍」印章與水墨劍氣斬擊特效 -->
+            <div class="relative z-20 self-center flex flex-col items-center">
+              <div class="cinnabar-seal px-2.5 py-1 text-sm sm:text-base font-black">論劍</div>
+              ${gameState.battleEffect === "hero-attack" ? `
+                <svg class="w-28 h-28 absolute -top-8 animate-slash pointer-events-none" viewBox="0 0 100 100" fill="none">
+                  <path d="M12 88 Q50 50 90 10" stroke="#2B5E44" stroke-width="9" stroke-linecap="round"/>
+                  <path d="M22 15 Q55 52 88 85" stroke="#B8863B" stroke-width="6" stroke-linecap="round"/>
+                  <path d="M18 82 Q50 50 85 16" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+                </svg>
+              ` : ""}
+              ${gameState.battleFloatingText ? `
+                <div class="absolute -top-11 whitespace-nowrap bg-[#231F1E] text-[#FCF9F2] text-xs sm:text-sm font-black font-wuxia px-3.5 py-1 rounded-xl border-2 border-[#B8863B] animate-damage shadow-xl">
+                  ${gameState.battleFloatingText.text}
+                </div>
+              ` : ""}
+            </div>
+
+            <!-- 右側：古風水墨「草叢雙蟲霸主」（鐵甲獨角仙＋巨顎螳螂合體氣勢） -->
+            <div class="relative z-10 flex flex-col items-center ${bossAnimClass} ${enemyHp === 0 ? "opacity-35 rotate-12 transition-all" : ""}">
+              <svg class="w-24 h-24 sm:w-28 sm:h-28" viewBox="0 0 120 120" fill="none">
+                <!-- 背後副手小蟲剪影 -->
+                <ellipse cx="78" cy="44" rx="18" ry="12" fill="#3F6212" stroke="#231F1E" stroke-width="2.5"/>
+                <path d="M64 38 L50 28 M64 44 L48 42" stroke="#231F1E" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- 主將：玄鐵獨角巨蟲霸主 -->
+                <ellipse cx="64" cy="70" rx="30" ry="22" fill="#231F1E" stroke="#382E26" stroke-width="3"/>
+                <path d="M48 54 Q64 46 84 56" stroke="#B8863B" stroke-width="3" fill="none"/>
+                <!-- 頭甲與霸氣巨角 -->
+                <circle cx="38" cy="66" r="14" fill="#382E26" stroke="#231F1E" stroke-width="2.5"/>
+                <path d="M30 58 L8 36 L18 32 L36 52 Z" fill="#B8332A" stroke="#231F1E" stroke-width="2.5"/>
+                <path d="M26 68 L10 64 L14 58 L28 63 Z" fill="#B8863B" stroke="#231F1E" stroke-width="2"/>
+                <!-- 威嚴赤目 -->
+                <circle cx="34" cy="62" r="3.5" fill="#FDE047"/>
+                <!-- 節肢步足 -->
+                <path d="M52 90 L46 106 M66 90 L66 106 M80 90 L86 106" stroke="#231F1E" stroke-width="3.5" stroke-linecap="round"/>
+              </svg>
+              <span class="bg-[#B8332A] text-[#FFFDF9] text-[11px] font-black font-wuxia px-2.5 py-0.5 rounded-full border border-[#382E26]">
+                ${enemyHp === 0 ? "敗陣退場！" : "草叢雙蟲霸主"}
+              </span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * 四大主畫面渲染函式
+     * ============================================================================
+     */
+
+    // 1. 開場畫面（含男少俠／女俠客角色選擇與名號輸入）
+    function renderTitleScreen() {
+      const isBoy = gameState.gender === "boy";
+      const isGirl = gameState.gender === "girl";
+
+      return `
+        <div class="wuxia-card p-5 sm:p-9 text-center max-w-3xl mx-auto relative overflow-hidden">
+          <!-- 背景水墨遠山與竹葉浮水印 -->
+          <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-15" viewBox="0 0 600 400" preserveAspectRatio="none">
+            <path d="M0 400 Q150 220 310 340 Q460 200 600 320 L600 400 Z" fill="#2B5E44"/>
+            <line x1="40" y1="0" x2="40" y2="400" stroke="#2B5E44" stroke-width="8"/>
+            <line x1="560" y1="0" x2="560" y2="400" stroke="#2B5E44" stroke-width="8"/>
+          </svg>
+
+          <div class="relative z-10">
+            <!-- 頂部古風標籤 -->
+            <div class="inline-flex flex-wrap items-center justify-center gap-2 bg-[#FDF3D7] text-[#8C5A1A] border-2 border-[#382E26] px-4 py-1 rounded-full text-xs sm:text-sm font-black mb-3">
+              <span>📜 國中國文經典・水墨武俠互動版</span>
+              <span>•</span>
+              <span>⏳ 限時一炷香（25分鐘）</span>
+            </div>
+
+            <div class="flex items-center justify-center gap-3 mb-1">
+              <h1 class="text-3xl sm:text-5xl font-black font-wuxia text-[#231F1E] tracking-wide">
+                微觀江湖錄
+              </h1>
+              <span class="cinnabar-seal px-2 py-1 text-xs sm:text-sm font-black">奇趣篇</span>
+            </div>
+            <h2 class="text-lg sm:text-2xl font-black font-wuxia text-[#2B5E44] mb-4">
+              〈兒時記趣〉武林歷練挑戰
+            </h2>
+
+            <p class="text-xs sm:text-sm text-[#574E46] leading-relaxed mb-6 max-w-xl mx-auto">
+              一陣夏風掠過，你意外縮小百倍跌入沈復筆下的微觀武林！身懷 <strong class="text-[#B8332A]">3 格童心真氣</strong>，請先選定你的江湖化身，踏遍四大據點、於「二蟲鬥草間」比武勝出，奪取滿分 <strong class="text-[#2B5E44]">100 分</strong>！
+            </p>
+
+            <!-- 主人公性別選擇區 -->
+            <div class="mb-6">
+              <div class="text-xs sm:text-sm font-black font-wuxia text-[#382E26] mb-3">
+                ⚔️ 第一步：請選擇你的江湖主人公
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto">
+                <!-- 男少俠卡片 -->
+                <button
+                  type="button"
+                  onclick="selectGender('boy')"
+                  class="wuxia-btn p-4 text-left flex items-center gap-3.5 transition-all ${
+                    isBoy
+                      ? "bg-[#E4EFEA] ring-4 ring-[#2B5E44]/40 border-[#2B5E44]"
+                      : "bg-[#FCF9F2] hover:bg-[#F5EFE2] opacity-85"
+                  }"
+                >
+                  <div class="w-20 h-20 rounded-2xl bg-[#FCF9F2] border-2 border-[#382E26] flex items-center justify-center shrink-0 overflow-hidden">
+                    ${getHeroPortraitSVG("boy", "w-20 h-20")}
+                  </div>
+                  <div class="flex-1">
+                    <div class="flex items-center justify-between">
+                      <span class="font-black font-wuxia text-lg text-[#231F1E]">青竹少俠</span>
+                      ${isBoy ? `<span class="cinnabar-seal px-2 py-0.5 text-[11px]">已選定</span>` : ""}
+                    </div>
+                    <p class="text-xs text-[#2B5E44] font-bold mt-0.5">兵器：竹葉青鋒劍</p>
+                    <p class="text-xs text-[#574E46] mt-1 leading-snug">青衫磊落、劍氣如虹，擅以「明察秋毫」破除迷陣。</p>
+                  </div>
+                </button>
+
+                <!-- 女俠客卡片 -->
+                <button
+                  type="button"
+                  onclick="selectGender('girl')"
+                  class="wuxia-btn p-4 text-left flex items-center gap-3.5 transition-all ${
+                    isGirl
+                      ? "bg-[#F9E6E4] ring-4 ring-[#B8332A]/35 border-[#B8332A]"
+                      : "bg-[#FCF9F2] hover:bg-[#F5EFE2] opacity-85"
+                  }"
+                >
+                  <div class="w-20 h-20 rounded-2xl bg-[#FCF9F2] border-2 border-[#382E26] flex items-center justify-center shrink-0 overflow-hidden">
+                    ${getHeroPortraitSVG("girl", "w-20 h-20")}
+                  </div>
+                  <div class="flex-1">
+                    <div class="flex items-center justify-between">
+                      <span class="font-black font-wuxia text-lg text-[#231F1E]">月白女俠</span>
+                      ${isGirl ? `<span class="cinnabar-seal px-2 py-0.5 text-[11px]">已選定</span>` : ""}
+                    </div>
+                    <p class="text-xs text-[#B8332A] font-bold mt-0.5">兵器：流雲雙短刃</p>
+                    <p class="text-xs text-[#574E46] mt-1 leading-snug">颯爽靈動、輕功絕倫，善借「神遊物外」化險為夷。</p>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- 名號輸入區 -->
+            <div class="max-w-md mx-auto mb-6 text-left">
+              <label for="player-name-input" class="block text-xs sm:text-sm font-black font-wuxia text-[#382E26] mb-1.5 ml-1">
+                🖌️ 第二步：題寫你的${getRoleTitleLabel()}名號或班級座號（選填）
+              </label>
+              <input
+                id="player-name-input"
+                type="text"
+                maxlength="16"
+                value="${gameState.playerName}"
+                placeholder="例如：701 凌雲${getRoleTitleLabel()}（預設：${isGirl ? "月白女俠" : "青竹少俠"}）"
+                class="w-full px-4 py-3 rounded-xl border-2 border-[#382E26] bg-[#FFFDF9] font-bold text-[#231F1E] focus:outline-none focus:ring-4 focus:ring-[#B8863B]/35"
+              />
+            </div>
+
+            <button onclick="startAdventure()" class="wuxia-btn w-full sm:w-auto bg-[#B8332A] hover:bg-[#9E2820] text-[#FFFDF9] font-black font-wuxia text-lg sm:text-xl px-10 py-4 inline-flex items-center justify-center gap-2.5">
+              <span>🗡️</span>
+              <span>踏入微觀武林！</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // 2. 微觀武林輿圖（大地圖畫面）
+    function renderWorldMapScreen() {
+      const allCleared = gameState.clearedStages.length === 4;
+
+      return `
+        <div class="wuxia-card p-5 sm:p-8 relative overflow-hidden">
+          <!-- 背景水墨山水輪廓 -->
+          <svg class="absolute bottom-0 left-0 w-full h-36 pointer-events-none opacity-12" viewBox="0 0 800 160" preserveAspectRatio="none">
+            <path d="M0 160 Q140 40 290 120 Q450 20 610 110 Q710 60 800 100 L800 160 Z" fill="#2B5E44"/>
+          </svg>
+
+          <div class="relative z-10">
+            <!-- 輿圖頂部標題與武林令牌收集欄 -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 border-b-2 border-[#D8CCB8] pb-4">
+              <div>
+                <div class="inline-flex items-center gap-2 mb-1">
+                  <span class="cinnabar-seal px-2.5 py-0.5 text-xs font-black">武林輿圖</span>
+                  <span class="text-xs font-bold text-[#574E46]">微觀江湖全境圖</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-black font-wuxia text-[#231F1E]">請${getDisplayPlayerName()}擇地歷練</h2>
+              </div>
+
+              <!-- 已收集武林令牌 -->
+              <div class="flex items-center gap-2 bg-[#F7EFE0] px-3.5 py-2 rounded-xl border-2 border-[#382E26]">
+                <span class="text-xs font-black font-wuxia text-[#574E46]">武林令牌：</span>
+                <div class="flex items-center gap-1.5">
+                  ${STAGES.map(st => {
+                    const unlocked = gameState.clearedStages.includes(st.id);
+                    return `
+                      <span title="${st.badgeName}" class="w-8 h-8 rounded-lg border-2 border-[#382E26] flex items-center justify-center text-sm ${unlocked ? "bg-[#FDF3D7]" : "bg-[#E5DEC9] opacity-40 grayscale"}">
+                        ${st.badgeIcon}
+                      </span>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+            </div>
+
+            <!-- 四大江湖據點古道連線網格 -->
+            <div class="relative">
+              <!-- 桌面版朱砂古道虛線 -->
+              <div class="hidden md:block absolute top-1/2 left-10 right-10 h-1 border-t-4 border-dashed border-[#B8332A]/55 -translate-y-1/2 z-0"></div>
+
+              <div class="grid grid-cols-1 md:grid-cols-4 gap-4 sm:gap-5 relative z-10">
+                ${STAGES.map(stage => {
+                  const isCleared = gameState.clearedStages.includes(stage.id);
+                  const isUnlocked = stage.id <= gameState.unlockedStage;
+                  const isCurrent = isUnlocked && !isCleared;
+
+                  let statusBadge = "";
+                  let cardStyle = "";
+                  if (isCleared) {
+                    statusBadge = `<span class="bg-[#2B5E44] text-[#FFFDF9] px-2.5 py-0.5 rounded-md text-xs font-black border border-[#382E26]">✅ 已破陣</span>`;
+                    cardStyle = "bg-[#F2F7F4]";
+                  } else if (isCurrent) {
+                    statusBadge = `<span class="cinnabar-seal px-2.5 py-0.5 text-xs font-black animate-pulse-seal">🚩 當前座標</span>`;
+                    cardStyle = "bg-[#FFFDF7] ring-4 ring-[#B8863B]/45";
+                  } else {
+                    statusBadge = `<span class="bg-[#E5DEC9] text-[#6E6257] px-2.5 py-0.5 rounded-md text-xs font-black border border-[#382E26]">🔒 迷霧封鎖</span>`;
+                    cardStyle = "bg-[#F5EFE2] opacity-75";
+                  }
+
+                  const answeredCount = stage.questionIds.filter(qId => gameState.questionRecords[qId]?.answered).length;
+
+                  return `
+                    <div class="rounded-2xl border-3 border-[#382E26] p-4 flex flex-col justify-between shadow-[0_5px_0_#382E26] transition-transform ${isUnlocked ? "hover:-translate-y-1" : ""} ${cardStyle}">
+                      <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                          <span class="text-xs font-black font-wuxia px-2.5 py-0.5 rounded-md border border-[#382E26]" style="background-color: ${stage.bgTint}">
+                            ${stage.code}
+                          </span>
+                          ${statusBadge}
+                        </div>
+
+                        <!-- 當前所在據點顯示主人公迷你立繪徽記，其餘顯示令牌 -->
+                        <div class="w-16 h-16 mx-auto my-2.5 rounded-2xl border-2 border-[#382E26] flex items-center justify-center text-3xl shadow-sm overflow-hidden" style="background-color: ${stage.bgTint}">
+                          ${isCurrent ? getHeroPortraitSVG(gameState.gender, "w-16 h-16") : stage.badgeIcon}
+                        </div>
+
+                        <h3 class="text-lg font-black font-wuxia text-center text-[#231F1E]">${stage.name}</h3>
+                        <p class="text-xs font-bold text-center text-[#2B5E44] mb-2">${stage.subtitle}</p>
+
+                        ${stage.isBattleStage ? `
+                          <div class="text-center mb-2">
+                            <span class="inline-block cinnabar-seal text-[11px] font-black px-2 py-0.5">
+                              ⚔️ 格鬥主場・微觀論劍
+                            </span>
+                          </div>
+                        ` : ""}
+
+                        <p class="text-xs text-[#574E46] leading-relaxed mb-4 line-clamp-3">
+                          ${stage.storyIntro}
+                        </p>
+                      </div>
+
+                      <div>
+                        <div class="flex items-center justify-between text-xs font-bold text-[#6E6257] mb-2">
+                          <span>歷練進度</span>
+                          <span>${answeredCount} / ${stage.questionIds.length} 關</span>
+                        </div>
+
+                        <button
+                          onclick="enterStage(${stage.id})"
+                          ${!isUnlocked ? "disabled" : ""}
+                          class="wuxia-btn w-full py-2.5 px-3 text-sm font-black font-wuxia flex items-center justify-center gap-1.5 ${
+                            isCleared
+                              ? "bg-[#FCF9F2] hover:bg-[#E8F1EE] text-[#2B5E44]"
+                              : isCurrent
+                              ? "bg-[#B8332A] hover:bg-[#9E2820] text-[#FFFDF9]"
+                              : "bg-[#E5DEC9] text-[#6E6257]"
+                          }"
+                        >
+                          <span>${isCleared ? "🔄 重溫此陣" : isCurrent ? "🗡️ 拔劍闖關" : "🔒 尚未解鎖"}</span>
+                        </button>
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+
+            <!-- 全部通關後顯示前往武林榜單按鈕 -->
+            ${allCleared ? `
+              <div class="mt-7 p-4 rounded-2xl bg-[#FDF3D7] border-3 border-[#382E26] flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                  <span class="text-3xl">🏮</span>
+                  <div>
+                    <h4 class="font-black font-wuxia text-[#8C5A1A] text-base sm:text-lg">微觀武林四大據點已全數制霸！</h4>
+                    <p class="text-xs sm:text-sm text-[#574E46]">請${getRoleTitleLabel()}前往武林金榜，領取宗師稱號與戰報。</p>
+                  </div>
+                </div>
+                <button onclick="gameState.screen='victory'; render();" class="wuxia-btn bg-[#2B5E44] hover:bg-[#224B36] text-[#FFFDF9] font-black font-wuxia px-6 py-3 text-sm sm:text-base whitespace-nowrap">
+                  🏆 揭曉武林金榜
+                </button>
+              </div>
+            ` : ""}
+          </div>
+        </div>
+      `;
+    }
+
+    // 3. 關卡作答畫面（含一般江湖據點與第二關草間比武擂台）
+    function renderStageScreen() {
+      const stage = STAGES.find(s => s.id === gameState.currentStageId);
+      const qId = stage.questionIds[gameState.currentQuestionIdxInStage];
+      const question = QUESTIONS.find(q => q.id === qId);
+      const record = gameState.questionRecords[qId];
+      const isAnswered = Boolean(record?.answered);
+
+      return `
+        <div class="wuxia-card p-5 sm:p-8 max-w-3xl mx-auto w-full">
+          <!-- 關卡頂部標題與題號進度 -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b-2 border-[#D8CCB8]">
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-lg border-2 border-[#382E26] text-xs font-black font-wuxia" style="background-color: ${stage.bgTint}">
+                ${stage.code}：${stage.name}
+              </span>
+              <span class="text-xs sm:text-sm font-black font-wuxia text-[#2B5E44]">
+                ${question.typeLabel}
+              </span>
+            </div>
+
+            <!-- 關卡題目進度印記 -->
+            <div class="flex items-center gap-1.5">
+              ${stage.questionIds.map((id, idx) => {
+                const done = gameState.questionRecords[id]?.answered;
+                const active = idx === gameState.currentQuestionIdxInStage;
+                return `
+                  <span class="px-2.5 py-0.5 rounded-md text-xs font-black border-2 border-[#382E26] ${
+                    active ? "bg-[#B8332A] text-[#FFFDF9]" : done ? "bg-[#2B5E44] text-[#FFFDF9]" : "bg-[#FCF9F2] text-[#6E6257]"
+                  }">
+                    第${id}式
+                  </span>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          <!-- 視覺區：第二關顯示草間比武擂台，其餘關卡顯示水墨山水插畫 -->
+          ${stage.isBattleStage
+            ? renderBattleArenaHTML(stage)
+            : `<div class="mb-5">${getStageIllustrationSVG(stage.id)}</div>`
+          }
+
+          <!-- 竹簡題幹卡片 -->
+          <div class="bg-[#F7EFE0] border-2 border-[#382E26] rounded-2xl p-4 sm:p-5 mb-5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-black font-wuxia text-[#8C5A1A] bg-[#FDF3D7] px-2.5 py-0.5 rounded-md border border-[#382E26]">
+                第 ${question.id} 題 • 功力 ${question.points} 分
+              </span>
+              ${isAnswered ? `<span class="text-xs font-black text-[#2B5E44]">✅ 已得功力：+${record.earnedPoints} 分</span>` : ""}
+            </div>
+            <p class="text-base sm:text-lg font-bold text-[#231F1E] leading-relaxed whitespace-pre-line">
+              ${question.prompt}
+            </p>
+          </div>
+
+          <!-- 作答區 -->
+          ${question.type === "creative"
+            ? renderCreativeQuestionBody(question, record)
+            : renderMultipleChoiceBody(question, isAnswered)
+          }
+
+          <!-- 招式回饋與古文解析卷軸 -->
+          ${gameState.currentFeedback ? `
+            <div class="mt-5 p-4 sm:p-5 rounded-2xl border-3 border-[#382E26] ${
+              gameState.currentFeedback.isCorrect ? "bg-[#E8F1EE]" : "bg-[#F9E6E4]"
+            }">
+              <div class="flex items-start gap-3">
+                <span class="text-2xl">${gameState.currentFeedback.isCorrect ? "⚔️" : "💥"}</span>
+                <div class="flex-1">
+                  <h4 class="font-black font-wuxia text-base sm:text-lg ${
+                    gameState.currentFeedback.isCorrect ? "text-[#2B5E44]" : "text-[#B8332A]"
+                  } mb-1">
+                    ${gameState.currentFeedback.message}
+                    ${gameState.currentFeedback.isCorrect && gameState.currentFeedback.hadWrongBefore
+                      ? `<span class="text-xs font-bold text-[#8C5A1A] block mt-0.5">（重整出招答對，獲得 7 分功力！）</span>`
+                      : ""}
+                  </h4>
+
+                  ${gameState.currentFeedback.explanation ? `
+                    <div class="mt-3 p-3.5 rounded-xl bg-[#FCF9F2] border-2 border-[#2B5E44]/40 text-xs sm:text-sm text-[#231F1E] leading-relaxed">
+                      <strong class="text-[#2B5E44] font-wuxia block mb-1">📜 沈復宗師心法解析：</strong>
+                      ${gameState.currentFeedback.explanation}
+                    </div>
+                  ` : ""}
+                </div>
+              </div>
+
+              ${gameState.currentFeedback.isCorrect ? `
+                <div class="mt-4 flex justify-end">
+                  <button onclick="nextStepInStage()" class="wuxia-btn bg-[#2B5E44] hover:bg-[#224B36] text-[#FFFDF9] font-black font-wuxia px-6 py-3 text-sm sm:text-base flex items-center gap-2">
+                    <span>${
+                      gameState.currentQuestionIdxInStage < stage.questionIds.length - 1
+                        ? "繼續下一式"
+                        : stage.id < 4
+                        ? `收下【${stage.badgeName}】重返輿圖`
+                        : "歷練圓滿・揭曉武林金榜"
+                    }</span>
+                    <span>➡️</span>
+                  </button>
+                </div>
+              ` : ""}
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function renderMultipleChoiceBody(question, isAnswered) {
+      return `
+        <div class="space-y-3">
+          ${question.options.map(opt => {
+            const wasWrong = gameState.wrongOptionsTried.includes(opt.key);
+            const isCorrectOption = opt.key === question.correctKey;
+
+            let btnStyle = "bg-[#FCF9F2] hover:bg-[#F7EFE0] text-[#231F1E]";
+            let keyBadgeStyle = "bg-[#EFE5D3] text-[#382E26]";
+
+            if (isAnswered) {
+              if (isCorrectOption) {
+                btnStyle = "bg-[#E4EFEA] text-[#2B5E44] ring-4 ring-[#2B5E44]/35";
+                keyBadgeStyle = "bg-[#2B5E44] text-[#FFFDF9]";
+              } else if (wasWrong) {
+                btnStyle = "bg-[#F9E6E4] text-[#B8332A] opacity-70";
+                keyBadgeStyle = "bg-[#B8332A] text-[#FFFDF9]";
+              } else {
+                btnStyle = "bg-[#FCF9F2] opacity-60";
+              }
+            } else if (wasWrong) {
+              btnStyle = "bg-[#F9E6E4] text-[#B8332A] opacity-75";
+              keyBadgeStyle = "bg-[#B8332A] text-[#FFFDF9]";
+            }
+
+            return `
+              <button
+                onclick="submitOption('${opt.key}')"
+                ${isAnswered || wasWrong ? "disabled" : ""}
+                class="wuxia-btn w-full p-3.5 sm:p-4 text-left flex items-center gap-3.5 ${btnStyle}"
+              >
+                <span class="w-9 h-9 rounded-xl border-2 border-[#382E26] flex items-center justify-center font-black font-wuxia text-base shrink-0 ${keyBadgeStyle}">
+                  ${opt.key}
+                </span>
+                <span class="font-bold text-sm sm:text-base leading-snug flex-1">${opt.text}</span>
+                ${isAnswered && isCorrectOption ? `<span class="text-xl">✅</span>` : ""}
+                ${wasWrong ? `<span class="text-lg">❌</span>` : ""}
+              </button>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function renderCreativeQuestionBody(question, record) {
+      const savedText = record?.userText || "";
+      return `
+        <div class="space-y-4">
+          <!-- 心法口訣與範例切換 -->
+          <div class="bg-[#E8F1EE] border-2 border-[#382E26] rounded-2xl p-3.5 text-xs sm:text-sm text-[#2B5E44]">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <span class="font-black font-wuxia">💡 宗師創作心訣：微小之物（細察紋理）＋ 奇幻武林聯想（物外之趣）</span>
+              <button onclick="gameState.showCreativeExample = !gameState.showCreativeExample; render();" class="underline font-black text-[#B8332A] hover:text-[#7F1D1D]">
+                ${gameState.showCreativeExample ? "🙈 收起宗師示範" : "📜 參詳宗師示範"}
+              </button>
+            </div>
+            ${gameState.showCreativeExample ? `
+              <div class="mt-2 p-3 bg-[#FCF9F2] rounded-xl border border-[#2B5E44]/40 text-[#231F1E] font-medium">
+                ${question.exampleText}
+              </div>
+            ` : ""}
+          </div>
+
+          <div>
+            <label for="creative-textarea" class="block text-xs sm:text-sm font-black font-wuxia text-[#382E26] mb-1.5">
+              🖌️ 請${getRoleTitleLabel()}揮毫寫下 30～60 字的微觀江湖奇想：
+            </label>
+            <textarea
+              id="creative-textarea"
+              rows="4"
+              placeholder="例如：我凝視書案上的茶漬與一粒餅乾屑，頓覺那是一片浩瀚東海，而餅乾屑正化作一葉扁舟乘風破浪……"
+              class="w-full p-4 rounded-2xl border-2 border-[#382E26] bg-[#FFFDF9] font-medium text-sm sm:text-base text-[#231F1E] focus:outline-none focus:ring-4 focus:ring-[#B8863B]/35"
+            >${savedText}</textarea>
+          </div>
+
+          <!-- 自我評定領取功力分數 -->
+          <div class="bg-[#F7EFE0] p-4 rounded-2xl border-2 border-[#382E26]">
+            <p class="text-xs sm:text-sm font-black font-wuxia text-[#231F1E] mb-3">
+              🏮 揮毫完成後，請依畫面意境自評並領取「物外之趣」功力分：
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <button onclick="submitCreativeChallenge(10, '物外神遊級')" class="wuxia-btn bg-[#FDF3D7] hover:bg-[#F9E6B3] p-3 text-left">
+                <div class="font-black font-wuxia text-sm text-[#8C5A1A]">🏮 物外神遊級（10分）</div>
+                <div class="text-xs text-[#574E46] mt-0.5">兼具微小事物觀察＋生動奇幻江湖</div>
+              </button>
+              <button onclick="submitCreativeChallenge(8, '童心萌芽級')" class="wuxia-btn bg-[#E4EFEA] hover:bg-[#D2E4DC] p-3 text-left">
+                <div class="font-black font-wuxia text-sm text-[#2B5E44]">⚔️ 童心萌芽級（8分）</div>
+                <div class="text-xs text-[#574E46] mt-0.5">有寫出想像比喻，畫面較簡練</div>
+              </button>
+              <button onclick="submitCreativeChallenge(5, '初窺門徑級')" class="wuxia-btn bg-[#FCF9F2] hover:bg-[#EFE5D3] p-3 text-left">
+                <div class="font-black font-wuxia text-sm text-[#382E26]">🎍 初窺門徑級（5分）</div>
+                <div class="text-xs text-[#574E46] mt-0.5">有寫出日常觀察，想像正在運功</div>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 4. 武林金榜結算畫面
+    function renderVictoryScreen() {
+      const rank = getRankInfo(gameState.score);
+      const creativeRecord = gameState.questionRecords[10];
+      const usedSeconds = 25 * 60 - gameState.timeLeft;
+      const usedMins = Math.floor(usedSeconds / 60);
+      const usedSecs = usedSeconds % 60;
+
+      return `
+        <div class="wuxia-card p-6 sm:p-10 max-w-2xl mx-auto text-center relative overflow-hidden">
+          <div class="inline-block cinnabar-seal px-4 py-1 text-xs sm:text-sm font-black mb-3">
+            🏮 微觀江湖錄 • 武林金榜戰報
+          </div>
+
+          <!-- 主人公圓滿立繪框 -->
+          <div class="w-28 h-28 mx-auto my-2 rounded-3xl border-3 border-[#382E26] bg-[#FDF3D7] flex items-center justify-center shadow-[0_6px_0_#382E26] animate-float overflow-hidden">
+            ${getHeroPortraitSVG(gameState.gender, "w-28 h-28")}
+          </div>
+
+          <p class="text-sm font-black font-wuxia text-[#574E46] mt-3">
+            ${gameState.gender === "girl" ? "月白女俠" : "青竹少俠"}：${getDisplayPlayerName()}
+          </p>
+          <h2 class="text-2xl sm:text-4xl font-black font-wuxia text-[#231F1E] mt-1 mb-2">
+            ${rank.title}
+          </h2>
+          <p class="text-sm sm:text-base text-[#574E46] max-w-md mx-auto mb-6">
+            ${rank.desc}
+          </p>
+
+          <!-- 武林功力數據三欄 -->
+          <div class="grid grid-cols-3 gap-3 mb-6">
+            <div class="bg-[#FDF3D7] p-3.5 rounded-2xl border-2 border-[#382E26]">
+              <div class="text-xs font-bold text-[#6E6257]">武林總分</div>
+              <div class="text-2xl sm:text-3xl font-black font-wuxia text-[#B8332A]">${gameState.score}</div>
+              <div class="text-[11px] font-bold text-[#8C5A1A]">滿分 100 分</div>
+            </div>
+            <div class="bg-[#F9E6E4] p-3.5 rounded-2xl border-2 border-[#382E26]">
+              <div class="text-xs font-bold text-[#6E6257]">剩餘真氣</div>
+              <div class="text-2xl sm:text-3xl font-black font-wuxia text-[#B8332A]">${gameState.hp} / 3</div>
+              <div class="text-[11px] font-bold text-[#7F1D1D]">童心真氣</div>
+            </div>
+            <div class="bg-[#E8F1EE] p-3.5 rounded-2xl border-2 border-[#382E26]">
+              <div class="text-xs font-bold text-[#6E6257]">歷練耗時</div>
+              <div class="text-xl sm:text-2xl font-black font-wuxia text-[#2B5E44] mt-1">${usedMins}分${usedSecs}秒</div>
+              <div class="text-[11px] font-bold text-[#2B5E44]">限時一炷香</div>
+            </div>
+          </div>
+
+          <!-- 四大武林令牌展示 -->
+          <div class="bg-[#F7EFE0] p-4 rounded-2xl border-2 border-[#382E26] mb-6">
+            <div class="text-xs font-black font-wuxia text-[#574E46] mb-2.5">🏅 已集齊四大武林令牌</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              ${STAGES.map(st => `
+                <div class="bg-[#FCF9F2] p-2 rounded-xl border-2 border-[#382E26] flex flex-col items-center">
+                  <span class="text-2xl mb-1">${st.badgeIcon}</span>
+                  <span class="text-xs font-black font-wuxia text-[#231F1E]">${st.badgeName}</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <!-- 創作展示卷軸 -->
+          <div class="bg-[#E8F1EE] p-5 rounded-2xl border-3 border-[#382E26] text-left mb-7 relative">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-black font-wuxia bg-[#2B5E44] text-[#FFFDF9] px-3 py-0.5 rounded-md">
+                🖌️ 我的現代「物外之趣」微觀江湖
+              </span>
+              <span class="text-xs font-black text-[#2B5E44]">
+                ${creativeRecord?.rubricTitle || ""}（+${creativeRecord?.earnedPoints || 0} 分）
+              </span>
+            </div>
+            <p class="text-sm sm:text-base font-bold text-[#231F1E] leading-relaxed bg-[#FCF9F2] p-3.5 rounded-xl border-2 border-[#2B5E44]/40">
+              「${creativeRecord?.userText || "（尚未揮毫）"}」
+            </p>
+          </div>
+
+          <!-- 操作按鈕 -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button onclick="copyScoreReport()" class="wuxia-btn w-full sm:w-auto bg-[#B8332A] hover:bg-[#9E2820] text-[#FFFDF9] font-black font-wuxia px-7 py-3.5 text-base flex items-center justify-center gap-2">
+              <span>📜</span>
+              <span>謄錄戰報呈交師父</span>
+            </button>
+            <button onclick="resetGame()" class="wuxia-btn w-full sm:w-auto bg-[#FCF9F2] hover:bg-[#EFE5D3] text-[#231F1E] font-black font-wuxia px-6 py-3.5 text-base flex items-center justify-center gap-2">
+              <span>🔄</span>
+              <span>重出江湖再戰</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * 主畫面調度與渲染函式
+     */
+    function render() {
+      const container = document.getElementById("app-container");
+      updateHUD();
+
+      if (!container) return;
+
+      switch (gameState.screen) {
+        case "map":
+          container.innerHTML = renderWorldMapScreen();
+          break;
+        case "stage":
+          container.innerHTML = renderStageScreen();
+          break;
+        case "victory":
+          container.innerHTML = renderVictoryScreen();
+          break;
+        case "title":
+        default:
+          container.innerHTML = renderTitleScreen();
+          break;
+      }
+    }
+
+    window.onload = function () {
+      render();
+    };
+  </script>
+</body>
+</html>
